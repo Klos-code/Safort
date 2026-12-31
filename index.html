@@ -187,6 +187,13 @@ h2.title{margin-top:.75rem;font-size:clamp(2rem,5vw,3rem);}
 .feat-ic{margin-bottom:1.25rem;display:inline-flex;height:3.5rem;width:3.5rem;align-items:center;justify-content:center;border-radius:.75rem;background:var(--accent);color:var(--ink);}
 .feat-card h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.5rem;text-transform:uppercase;letter-spacing:-.01em;}
 .feat-card p{margin-top:.5rem;font-size:.875rem;color:var(--muted);}
+.card-link{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.35rem;margin-top:1rem;
+  font-size:.85rem;font-weight:600;color:var(--accent);}
+.card-link svg{flex:none;transition:transform .18s;}
+.card-link:hover svg{transform:translateX(3px);}
+.svc-link{display:inline-flex;align-items:center;gap:.35rem;margin-top:.75rem;font-size:.8rem;font-weight:600;color:var(--accent);}
+.svc-link svg{flex:none;transition:transform .18s;}
+.svc-link:hover svg{transform:translateX(3px);}
 .cta-band{margin-top:2rem;display:flex;flex-direction:column;gap:1rem;align-items:flex-start;
   border:1px solid var(--line);background:rgba(20,28,33,.4);border-radius:1rem;padding:1.25rem;}
 .cta-band p{font-size:.9rem;color:var(--muted);}
@@ -520,16 +527,19 @@ footer{border-top:1px solid var(--line);background:var(--bg);}
           <div class="feat-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18v-4a6 6 0 0 1 12 0v4"/><path d="M4 18h16M4 21h16"/><path d="M12 4V2M18.5 6.5l1.4-1.4M5.5 6.5 4.1 5.1"/></svg></div>
           <h3>Pogotowie hydrauliczne</h3>
           <p>Cieknący kran, zapchany odpływ, przeciek czy brak wody? Przyjeżdżamy szybko i usuwamy usterkę na miejscu.</p>
+          <a class="card-link" href="pogotowie-hydrauliczne.html">Dowiedz się więcej<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="feat-card reveal"><div class="blur"></div>
           <div class="feat-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.8 19a1 1 0 0 0 .9 1.5h16.6a1 1 0 0 0 .9-1.5L12 3.5Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></div>
           <h3>Awarie</h3>
           <p>Nagłe awarie instalacji wod.-kan. i domowe usterki — szybka diagnoza i naprawa bez czekania tygodniami.</p>
+          <a class="card-link" href="awarie-wodno-kanalizacyjne.html">Dowiedz się więcej<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="feat-card reveal"><div class="blur"></div>
           <div class="feat-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8 7.2 20l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.3 2.3-2.1-.5-.5-2.1 2.3-2.3Z"/></svg></div>
           <h3>Drobne naprawy</h3>
           <p>Usterki, montaże, poprawki, „złota rączka” — drobne prace, na które trudno kogoś umówić. My przyjedziemy.</p>
+          <a class="card-link" href="drobne-naprawy.html">Dowiedz się więcej<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
 
@@ -819,7 +829,7 @@ const IC = {
 };
 
 const services = [
-  {t:"Remont łazienek",d:"Kompleksowe remonty łazienek — od projektu po biały montaż i wykończenie pod klucz.",i:"bath"},
+  {t:"Remont łazienek",d:"Kompleksowe remonty łazienek — od projektu po biały montaż i wykończenie pod klucz.",i:"bath",url:"remont-lazienek.html"},
   {t:"Instalacje wod.-kan.",d:"Instalacje wodno-kanalizacyjne, wymiana rur, podłączenia i modernizacja hydrauliki.",i:"pipe"},
   {t:"Biały montaż",d:"Montaż umywalek, WC, baterii, kabin i armatury — sprawnie i bez przecieków.",i:"sink"},
   {t:"Malowanie i tapetowanie",d:"Gładkie ściany, malowanie, tapety i dekoracje — estetyczne wykończenie wnętrz.",i:"roller"},
@@ -856,6 +866,7 @@ const ckIco = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" strok
 // Render full services
 document.getElementById('svcGrid').innerHTML = services.map(s=>`
   <article class="svc reveal"><div class="svc-ic">${IC[s.i]}</div><h3>${s.t}</h3><p>${s.d}</p>
+  ${s.url ? `<a class="svc-link" href="${s.url}">Dowiedz się więcej<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
   <div style="margin-top:1rem;height:1px;background:linear-gradient(to right,rgba(31,211,195,.4),transparent);"></div></article>`).join('');
 
 // Render projects (kompaktowe kafelki w hero)
