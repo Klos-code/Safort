@@ -200,13 +200,17 @@ h2.title{margin-top:.75rem;font-size:clamp(2rem,5vw,3rem);}
 
 /* Full services grid */
 .grid4{margin-top:1.75rem;display:grid;gap:.6rem;grid-template-columns:repeat(2,1fr);}
-.svc{position:relative;display:flex;align-items:flex-start;gap:.65rem;border:1px solid var(--line);border-radius:.85rem;background:rgba(20,28,33,.6);padding:.85rem;transition:transform .25s,border-color .18s,background .18s;}
+.svc{position:relative;border:1px solid var(--line);border-radius:.85rem;background:rgba(20,28,33,.6);padding:.85rem;transition:transform .25s,border-color .18s,background .18s;}
 .svc:hover{transform:translateY(-4px);border-color:rgba(31,211,195,.5);background:var(--panel);}
+.svc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;}
+.svc summary::-webkit-details-marker{display:none;}
 .svc-body{min-width:0;}
 .svc-ic{flex:none;display:inline-flex;height:2.1rem;width:2.1rem;align-items:center;justify-content:center;border-radius:.6rem;border:1px solid var(--line);background:var(--bg-soft);color:var(--accent);}
 .svc-ic svg{width:1.1rem;height:1.1rem;}
-.svc h3{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.92rem;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15;}
-.svc p{margin-top:.25rem;font-size:.74rem;line-height:1.35;color:var(--muted);}
+.svc h3{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.92rem;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15;flex:1;min-width:0;}
+.svc-chevron{flex:none;color:var(--accent);transition:transform .2s;}
+.svc[open] .svc-chevron{transform:rotate(180deg);}
+.svc p{margin-top:.5rem;font-size:.74rem;line-height:1.35;color:var(--muted);}
 .svc-divider{display:none;}
 
 /* Realizacje */
@@ -363,10 +367,12 @@ footer{border-top:1px solid var(--line);background:var(--bg);}
 }
 @media(min-width:1024px){
   .grid4{grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem;}
-  .svc{display:block;padding:1.5rem;}
+  .svc{padding:1.5rem;}
+  .svc summary{display:block;cursor:default;}
   .svc-ic{margin-bottom:1.25rem;height:3rem;width:3rem;border-radius:.75rem;}
   .svc-ic svg{width:1.6rem;height:1.6rem;}
   .svc h3{font-size:1.25rem;}
+  .svc-chevron{display:none;}
   .svc p{margin-top:.5rem;font-size:.875rem;}
   .svc-divider{display:block;margin-top:1rem;height:1px;background:linear-gradient(to right,rgba(31,211,195,.4),transparent);}
   .about-grid{grid-template-columns:1fr 1fr;gap:4rem;}
@@ -874,9 +880,19 @@ const ckIco = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" strok
 
 // Render full services
 document.getElementById('svcGrid').innerHTML = services.map(s=>`
-  <article class="svc reveal"><div class="svc-ic">${IC[s.i]}</div><div class="svc-body"><h3>${s.t}</h3><p>${s.d}</p>
-  ${s.url ? `<a class="svc-link" href="${s.url}">Dowiedz się więcej<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
-  <div class="svc-divider"></div></div></article>`).join('');
+  <details class="svc reveal">
+    <summary><span class="svc-ic">${IC[s.i]}</span><h3>${s.t}</h3><svg class="svc-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="svc-body"><p>${s.d}</p>
+    ${s.url ? `<a class="svc-link" href="${s.url}">Dowiedz się więcej<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
+    <div class="svc-divider"></div></div>
+  </details>`).join('');
+
+function syncSvcOpen(){
+  const isDesktop = window.matchMedia('(min-width:1024px)').matches;
+  document.querySelectorAll('#svcGrid .svc').forEach(d=>{ d.open = isDesktop; });
+}
+syncSvcOpen();
+window.addEventListener('resize', syncSvcOpen);
 
 // Render projects (kompaktowe kafelki w hero)
 function workCardHtml(p){
