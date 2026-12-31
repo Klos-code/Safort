@@ -118,6 +118,14 @@ p,li{color:#d7dee1}
 footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--dim);font-size:.85rem}
 footer a{color:var(--muted)}
 footer a:hover{color:var(--accent)}
+
+.related{margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--line);}
+.related h2{margin-top:0;}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;}
+.related-grid a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:.75rem;padding:1rem 1.1rem;
+  color:var(--text);font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:.95rem;text-transform:uppercase;
+  transition:border-color .18s,color .18s;}
+.related-grid a:hover{border-color:rgba(31,211,195,.5);color:var(--accent);}
 </style>
 </head>
 <body>
@@ -187,6 +195,16 @@ footer a:hover{color:var(--accent)}
   <div class="cta-band">
     <p>Masz drobną usterkę, z którą nikt nie chce przyjechać?</p>
     <a href="tel:+48732874411" class="btn btn-accent">Zadzwoń: 732 874 411</a>
+  </div>
+
+  <div class="related">
+    <h2>Zobacz też</h2>
+    <div class="related-grid">
+      <a href="pogotowie-hydrauliczne.html">Pogotowie hydrauliczne</a>
+      <a href="awarie-wodno-kanalizacyjne.html">Awarie wodno-kanalizacyjne</a>
+      <a href="remont-lazienek.html">Remont łazienki</a>
+      <a href="index.html#uslugi">Pełna oferta usług</a>
+    </div>
   </div>
 </div>
 </main>
